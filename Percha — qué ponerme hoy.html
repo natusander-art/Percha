@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)file:///C:/Users/L10570/Downloads/index.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percha — qué ponerme hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Percha — qué ponerme hoy_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c2321;
+    --surface:#232b28;
+    --surface-2:#2b332f;
+    --tag:#efe7d8;
+    --tag-text:#2c2416;
+    --gold:#c9a227;
+    --gold-soft:#e0c162;
+    --teal:#5b8a80;
+    --teal-soft:#a8c9c1;
+    --text-hi:#f3f1ea;
+    --text-lo:#9aa39d;
+    --line:#3a453f;
+    --danger:#c9704f;
+    --font-d:'Fraunces',serif;
+    --font-b:'Work Sans',sans-serif;
+    --font-m:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-hi);
+    font-family:var(--font-b);
+    line-height:1.5;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:40px 24px 80px;}
+  header{margin-bottom:36px;}
+  .eyebrow{
+    font-family:var(--font-m);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--font-d);
+    font-weight:700;
+    font-size:44px;
+    margin:0 0 8px;
+    color:var(--text-hi);
+  }
+  .tagline{color:var(--text-lo);font-size:16px;max-width:520px;}
+  section{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 26px;
+    margin-bottom:20px;
+  }
+  h2{
+    font-family:var(--font-d);
+    font-weight:600;
+    font-size:20px;
+    margin:0 0 4px;
+    color:var(--text-hi);
+  }
+  .section-sub{color:var(--text-lo);font-size:13px;margin:0 0 18px;}
+  label{display:block;font-size:12px;color:var(--text-lo);margin-bottom:5px;font-family:var(--font-m);}
+  input[type=text],input[type=number],select{
+    width:100%;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--text-hi);
+    border-radius:8px;
+    padding:9px 11px;
+    font-family:var(--font-b);
+    font-size:14px;
+  }
+  input::placeholder{color:var(--text-lo);}
+  input:focus,select:focus{outline:2px solid var(--teal-soft);outline-offset:1px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+  .row > div{flex:1;min-width:130px;}
+  button{
+    font-family:var(--font-b);
+    font-weight:500;
+    font-size:14px;
+    border-radius:8px;
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold-soft);
+    padding:10px 18px;
+    cursor:pointer;
+  }
+  button:hover{background:rgba(201,162,39,.12);}
+  button.primary{background:var(--gold);color:#241d08;border-color:var(--gold);font-weight:600;}
+  button.primary:hover{background:var(--gold-soft);}
+  button.ghost{border-color:var(--line);color:var(--text-lo);}
+  button.ghost:hover{background:var(--surface-2);color:var(--text-hi);}
+  .weather-now{display:flex;align-items:center;gap:22px;margin-top:18px;flex-wrap:wrap;}
+  .temp-big{font-family:var(--font-d);font-size:52px;font-weight:700;color:var(--teal-soft);}
+  .weather-meta{font-family:var(--font-m);font-size:13px;color:var(--text-lo);line-height:1.8;}
+  .weather-meta b{color:var(--text-hi);font-weight:500;}
+  .rail{
+    display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;
+  }
+  .prenda{
+    flex:0 0 auto;
+    width:150px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    position:relative;
+  }
+  .prenda .swatch{
+    width:18px;height:18px;border-radius:4px;border:1px solid var(--line);margin-bottom:8px;
+  }
+  .prenda .nombre{font-weight:500;font-size:14px;margin-bottom:2px;}
+  .prenda .cat{font-family:var(--font-m);font-size:11px;color:var(--text-lo);text-transform:uppercase;letter-spacing:.05em;}
+  .prenda .meta{font-size:11px;color:var(--text-lo);margin-top:8px;}
+  .prenda .del{
+    position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-lo);
+    font-size:14px;padding:2px 6px;cursor:pointer;
+  }
+  .prenda .del:hover{color:var(--danger);background:none;}
+  .cat-group{margin-bottom:6px;}
+  .cat-title{font-family:var(--font-m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-lo);margin:14px 0 6px;}
+  .event-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px;}
+  .event-list li{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    padding:9px 12px;font-size:14px;
+  }
+  .event-list .tag{
+    font-family:var(--font-m);font-size:10px;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--teal-soft);border:1px solid var(--teal);border-radius:5px;padding:2px 6px;margin-left:8px;
+  }
+  .event-list button{border:none;color:var(--text-lo);padding:2px 6px;font-size:14px;}
+  .event-list button:hover{color:var(--danger);background:none;}
+  .empty{color:var(--text-lo);font-size:13px;font-style:italic;}
+
+  /* ticket signature element */
+  .ticket-zone{text-align:center;padding:10px 0 4px;}
+  .ticket{
+    position:relative;
+    max-width:460px;
+    margin:22px auto 0;
+    background:var(--tag);
+    color:var(--tag-text);
+    border-radius:4px 14px 14px 4px;
+    padding:26px 26px 26px 42px;
+    text-align:left;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    left:16px;top:50%;transform:translateY(-50%);
+    width:14px;height:14px;border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--gold);
+  }
+  .ticket .titulo{
+    font-family:var(--font-d);font-weight:700;font-size:19px;margin:0 0 10px;
+  }
+  .ticket .linea{
+    display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed #c9bfa4;
+  }
+  .ticket .linea:last-of-type{border-bottom:none;}
+  .ticket .linea .cat{font-family:var(--font-m);font-size:11px;text-transform:uppercase;color:#7a6d4f;}
+  .ticket .razon{
+    margin-top:14px;font-size:12.5px;color:#5b5138;font-family:var(--font-b);line-height:1.6;
+  }
+  footer{margin-top:36px;text-align:center;color:var(--text-lo);font-size:12px;font-family:var(--font-m);}
+  @media (max-width:600px){h1{font-size:32px;} .temp-big{font-size:40px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Percha</div>
+    <h1>¿Qué me pongo hoy?</h1>
+    <p class="tagline">Cargá tu guardarropa una vez. Todos los días, Percha cruza el clima real y tus planes de la agenda para armarte el outfit.</p>
+  </header>
+
+  <section id="clima-section">
+    <h2>Clima de hoy</h2>
+    <p class="section-sub">Conectado a Open-Meteo (datos meteorológicos reales, sin necesidad de API key)</p>
+    <div class="row">
+      <div>
+        <label for="ciudad-input">Ciudad</label>
+        <input type="text" id="ciudad-input" placeholder="Ej: Buenos Aires">
+      </div>
+      <button class="primary" id="btn-clima" type="button">Buscar clima</button>
+      <button class="ghost" id="btn-ubicacion" type="button">Usar mi ubicación</button>
+    </div>
+    <div id="weather-result"></div>
+  </section>
+
+  <section id="agenda-section">
+    <h2>Agenda de hoy</h2>
+    <p class="section-sub">Sumá tus planes del día — así Percha ajusta la formalidad del outfit</p>
+    <div class="row">
+      <div style="flex:2;">
+        <label for="evento-nombre">Plan / evento</label>
+        <input type="text" id="evento-nombre" placeholder="Ej: reunión con cliente">
+      </div>
+      <div>
+        <label for="evento-tipo">Tipo</label>
+        <select id="evento-tipo">
+          <option value="casual">Casual</option>
+          <option value="semi">Semi-formal</option>
+          <option value="formal">Formal</option>
+          <option value="deportiva">Deportivo</option>
+        </select>
+      </div>
+      <button class="primary" id="btn-add-evento" type="button">Agregar</button>
+    </div>
+    <ul class="event-list" id="event-list"><li class="empty" style="background:none;border:none;">Sin planes cargados — se asumirá un día casual.</li></ul>
+  </section>
+
+  <section id="guardarropa-section">
+    <h2>Mi guardarropa</h2>
+    <p class="section-sub">Cargá cada prenda una sola vez. Quedan disponibles para todas las recomendaciones futuras.</p>
+    <div class="row">
+      <div>
+        <label for="p-nombre">Prenda</label>
+        <input type="text" id="p-nombre" placeholder="Ej: campera de jean">
+      </div>
+      <div>
+        <label for="p-categoria">Categoría</label>
+        <select id="p-categoria">
+          <option value="top">Torso</option>
+          <option value="bottom">Piernas</option>
+          <option value="outerwear">Abrigo</option>
+          <option value="shoes">Calzado</option>
+          <option value="accesorio">Accesorio</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-abrigo">Nivel de abrigo (1-5)</label>
+        <input type="number" id="p-abrigo" min="1" max="5" value="3">
+      </div>
+      <div>
+        <label for="p-formalidad">Formalidad</label>
+        <select id="p-formalidad">
+          <option value="casual">Casual</option>
+          <option value="semi">Semi-formal</option>
+          <option value="formal">Formal</option>
+          <option value="deportiva">Deportiva</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-color">Color</label>
+        <input type="text" id="p-color" placeholder="Ej: azul">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;padding-bottom:9px;">
+        <input type="checkbox" id="p-impermeable" style="width:auto;">
+        <label for="p-impermeable" style="margin:0;">Impermeable</label>
+      </div>
+      <button class="primary" id="btn-add-prenda" type="button">Agregar prenda</button>
+    </div>
+    <div id="wardrobe-rails"><div class="cat-title">Torso</div><div class="rail"><div class="prenda">
+        <button class="del" data-id="1" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#f3f1ea"></div>
+        <div class="nombre">remera blanca básica</div>
+        <div class="cat">casual</div>
+        <div class="meta">abrigo 1/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="2" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#a9c6e0"></div>
+        <div class="nombre">camisa celeste</div>
+        <div class="cat">formal</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="3" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#8a8a86"></div>
+        <div class="nombre">sweater gris</div>
+        <div class="cat">semi</div>
+        <div class="meta">abrigo 4/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="11" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#8a8a86"></div>
+        <div class="nombre">buzo deportivo</div>
+        <div class="cat">deportiva</div>
+        <div class="meta">abrigo 3/5 </div>
+      </div></div><div class="cat-title">Piernas</div><div class="rail"><div class="prenda">
+        <button class="del" data-id="4" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#3a5a8c"></div>
+        <div class="nombre">jean azul</div>
+        <div class="cat">casual</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="5" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#2c2c2a"></div>
+        <div class="nombre">pantalón de vestir negro</div>
+        <div class="cat">formal</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="12" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#2c2c2a"></div>
+        <div class="nombre">calza deportiva</div>
+        <div class="cat">deportiva</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div></div><div class="cat-title">Abrigo</div><div class="rail"><div class="prenda">
+        <button class="del" data-id="6" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#3a5a8c"></div>
+        <div class="nombre">campera de jean</div>
+        <div class="cat">casual</div>
+        <div class="meta">abrigo 3/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="7" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#b5895a"></div>
+        <div class="nombre">tapado de paño</div>
+        <div class="cat">formal</div>
+        <div class="meta">abrigo 5/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="8" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#4f7355"></div>
+        <div class="nombre">campera impermeable</div>
+        <div class="cat">casual</div>
+        <div class="meta">abrigo 3/5 · impermeable</div>
+      </div></div><div class="cat-title">Calzado</div><div class="rail"><div class="prenda">
+        <button class="del" data-id="9" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#f3f1ea"></div>
+        <div class="nombre">zapatillas blancas</div>
+        <div class="cat">casual</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div><div class="prenda">
+        <button class="del" data-id="10" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:#2c2c2a"></div>
+        <div class="nombre">zapatos de vestir</div>
+        <div class="cat">formal</div>
+        <div class="meta">abrigo 2/5 </div>
+      </div></div></div>
+  </section>
+
+  <section class="ticket-zone">
+    <h2>Armar el outfit de hoy</h2>
+    <p class="section-sub">Cruza clima + agenda + guardarropa y te propone qué ponerte</p>
+    <button class="primary" id="btn-armar" type="button" style="padding:12px 26px;font-size:15px;">Armar outfit de hoy</button>
+    <div id="ticket-zone"></div>
+  </section>
+
+  <footer>Percha — Trabajo Final Integrador, Diplomatura en IA Aplicada · FCE-UBA 2026</footer>
+</div>
+
+<script>
+let wardrobe = [
+  {id:1, nombre:"remera blanca básica", categoria:"top", abrigo:1, formalidad:"casual", impermeable:false, color:"blanco"},
+  {id:2, nombre:"camisa celeste", categoria:"top", abrigo:2, formalidad:"formal", impermeable:false, color:"celeste"},
+  {id:3, nombre:"sweater gris", categoria:"top", abrigo:4, formalidad:"semi", impermeable:false, color:"gris"},
+  {id:4, nombre:"jean azul", categoria:"bottom", abrigo:2, formalidad:"casual", impermeable:false, color:"azul"},
+  {id:5, nombre:"pantalón de vestir negro", categoria:"bottom", abrigo:2, formalidad:"formal", impermeable:false, color:"negro"},
+  {id:6, nombre:"campera de jean", categoria:"outerwear", abrigo:3, formalidad:"casual", impermeable:false, color:"azul"},
+  {id:7, nombre:"tapado de paño", categoria:"outerwear", abrigo:5, formalidad:"formal", impermeable:false, color:"camel"},
+  {id:8, nombre:"campera impermeable", categoria:"outerwear", abrigo:3, formalidad:"casual", impermeable:true, color:"verde"},
+  {id:9, nombre:"zapatillas blancas", categoria:"shoes", abrigo:2, formalidad:"casual", impermeable:false, color:"blanco"},
+  {id:10, nombre:"zapatos de vestir", categoria:"shoes", abrigo:2, formalidad:"formal", impermeable:false, color:"negro"},
+  {id:11, nombre:"buzo deportivo", categoria:"top", abrigo:3, formalidad:"deportiva", impermeable:false, color:"gris"},
+  {id:12, nombre:"calza deportiva", categoria:"bottom", abrigo:2, formalidad:"deportiva", impermeable:false, color:"negro"}
+];
+let nextId = 13;
+let eventos = [];
+let clima = null;
+
+const catLabels = {top:"Torso", bottom:"Piernas", outerwear:"Abrigo", shoes:"Calzado", accesorio:"Accesorio"};
+
+function renderWardrobe(){
+  const zone = document.getElementById('wardrobe-rails');
+  zone.innerHTML = '';
+  Object.keys(catLabels).forEach(cat=>{
+    const items = wardrobe.filter(p=>p.categoria===cat);
+    if(items.length===0) return;
+    const title = document.createElement('div');
+    title.className='cat-title';
+    title.textContent = catLabels[cat];
+    zone.appendChild(title);
+    const rail = document.createElement('div');
+    rail.className='rail';
+    items.forEach(p=>{
+      const card = document.createElement('div');
+      card.className='prenda';
+      card.innerHTML = `
+        <button class="del" data-id="${p.id}" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:${cssColor(p.color)}"></div>
+        <div class="nombre">${p.nombre}</div>
+        <div class="cat">${p.formalidad}</div>
+        <div class="meta">abrigo ${p.abrigo}/5 ${p.impermeable ? '· impermeable' : ''}</div>
+      `;
+      rail.appendChild(card);
+    });
+    zone.appendChild(rail);
+  });
+  zone.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      wardrobe = wardrobe.filter(p=>p.id !== Number(btn.dataset.id));
+      renderWardrobe();
+    });
+  });
+}
+
+function cssColor(nombreColor){
+  const map = {blanco:'#f3f1ea',negro:'#2c2c2a',azul:'#3a5a8c',gris:'#8a8a86',celeste:'#a9c6e0',camel:'#b5895a',verde:'#4f7355',rojo:'#a3453b',beige:'#d8c9a8',marron:'#6b4a34'};
+  return map[nombreColor.toLowerCase()] || '#8a8a86';
+}
+
+document.getElementById('btn-add-prenda').addEventListener('click', ()=>{
+  const nombre = document.getElementById('p-nombre').value.trim();
+  if(!nombre){ document.getElementById('p-nombre').focus(); return; }
+  wardrobe.push({
+    id: nextId++,
+    nombre,
+    categoria: document.getElementById('p-categoria').value,
+    abrigo: Number(document.getElementById('p-abrigo').value) || 3,
+    formalidad: document.getElementById('p-formalidad').value,
+    impermeable: document.getElementById('p-impermeable').checked,
+    color: document.getElementById('p-color').value.trim() || 'gris'
+  });
+  document.getElementById('p-nombre').value='';
+  document.getElementById('p-color').value='';
+  document.getElementById('p-impermeable').checked=false;
+  renderWardrobe();
+});
+
+function renderEventos(){
+  const list = document.getElementById('event-list');
+  list.innerHTML = '';
+  if(eventos.length===0){
+    list.innerHTML = '<li class="empty" style="background:none;border:none;">Sin planes cargados — se asumirá un día casual.</li>';
+    return;
+  }
+  eventos.forEach((ev, idx)=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${ev.nombre} <span class="tag">${ev.tipo}</span></span> <button data-idx="${idx}">×</button>`;
+    list.appendChild(li);
+  });
+  list.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      eventos.splice(Number(btn.dataset.idx),1);
+      renderEventos();
+    });
+  });
+}
+
+document.getElementById('btn-add-evento').addEventListener('click', ()=>{
+  const nombre = document.getElementById('evento-nombre').value.trim();
+  if(!nombre){ document.getElementById('evento-nombre').focus(); return; }
+  eventos.push({nombre, tipo: document.getElementById('evento-tipo').value});
+  document.getElementById('evento-nombre').value='';
+  renderEventos();
+});
+
+function wmoDesc(code){
+  if(code===0) return 'despejado';
+  if([1,2,3].includes(code)) return 'parcialmente nublado';
+  if([45,48].includes(code)) return 'niebla';
+  if([51,53,55,56,57].includes(code)) return 'llovizna';
+  if([61,63,65,66,67].includes(code)) return 'lluvia';
+  if([71,73,75,77].includes(code)) return 'nieve';
+  if([80,81,82].includes(code)) return 'chaparrones';
+  if([85,86].includes(code)) return 'nevadas';
+  if([95,96,99].includes(code)) return 'tormenta';
+  return 'variable';
+}
+
+async function buscarClima(lat, lon, etiqueta){
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Consultando clima…</p>';
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const res = await fetch(url);
+    const data = await res.json();
+    clima = {
+      lugar: etiqueta,
+      temp: Math.round(data.current.temperature_2m),
+      code: data.current.weather_code,
+      viento: Math.round(data.current.wind_speed_10m),
+      lluvia: data.daily.precipitation_probability_max[0],
+      max: Math.round(data.daily.temperature_2m_max[0]),
+      min: Math.round(data.daily.temperature_2m_min[0])
+    };
+    zone.innerHTML = `
+      <div class="weather-now">
+        <div class="temp-big">${clima.temp}°C</div>
+        <div class="weather-meta">
+          <div><b>${clima.lugar}</b> · ${wmoDesc(clima.code)}</div>
+          <div>máx ${clima.max}° / mín ${clima.min}°</div>
+          <div>prob. de lluvia: ${clima.lluvia}% · viento ${clima.viento} km/h</div>
+        </div>
+      </div>`;
+  }catch(err){
+    zone.innerHTML = '<p class="section-sub">No se pudo obtener el clima. Revisá tu conexión e intentá de nuevo.</p>';
+  }
+}
+
+document.getElementById('btn-clima').addEventListener('click', async ()=>{
+  const ciudad = document.getElementById('ciudad-input').value.trim();
+  if(!ciudad) return;
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Buscando ciudad…</p>';
+  try{
+    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ciudad)}&count=1&language=es&format=json`);
+    const geo = await geoRes.json();
+    if(!geo.results || geo.results.length===0){
+      zone.innerHTML = '<p class="section-sub">No se encontró esa ciudad. Probá con otro nombre.</p>';
+      return;
+    }
+    const r = geo.results[0];
+    buscarClima(r.latitude, r.longitude, `${r.name}, ${r.country}`);
+  }catch(err){
+    zone.innerHTML = '<p class="section-sub">Error al buscar la ciudad.</p>';
+  }
+});
+
+document.getElementById('btn-ubicacion').addEventListener('click', ()=>{
+  if(!navigator.geolocation){ return; }
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Obteniendo tu ubicación…</p>';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    buscarClima(pos.coords.latitude, pos.coords.longitude, 'tu ubicación');
+  }, ()=>{
+    zone.innerHTML = '<p class="section-sub">No se pudo acceder a tu ubicación. Buscá tu ciudad manualmente.</p>';
+  });
+});
+
+function nivelAbrigoRequerido(temp){
+  if(temp < 8) return 5;
+  if(temp < 13) return 4;
+  if(temp < 18) return 3;
+  if(temp < 23) return 2;
+  return 1;
+}
+
+function formalidadDelDia(){
+  if(eventos.some(e=>e.tipo==='formal')) return 'formal';
+  if(eventos.some(e=>e.tipo==='semi')) return 'semi';
+  if(eventos.length>0 && eventos.every(e=>e.tipo==='deportiva')) return 'deportiva';
+  return 'casual';
+}
+
+function compatibleFormalidad(itemForm, requerida){
+  if(requerida==='formal') return itemForm==='formal' || itemForm==='semi';
+  if(requerida==='semi') return itemForm==='semi' || itemForm==='formal' || itemForm==='casual';
+  if(requerida==='deportiva') return itemForm==='deportiva';
+  return itemForm==='casual' || itemForm==='semi';
+}
+
+function elegirPrenda(categoria, abrigoReq, formalidadReq, lluvia){
+  let candidatos = wardrobe.filter(p=>p.categoria===categoria && compatibleFormalidad(p.formalidad, formalidadReq));
+  let relajado = false;
+  if(candidatos.length===0){
+    candidatos = wardrobe.filter(p=>p.categoria===categoria);
+    relajado = true;
+  }
+  if(candidatos.length===0) return null;
+  candidatos.sort((a,b)=>{
+    if(lluvia && a.impermeable !== b.impermeable) return a.impermeable ? -1 : 1;
+    return Math.abs(a.abrigo-abrigoReq) - Math.abs(b.abrigo-abrigoReq);
+  });
+  return {item: candidatos[0], relajado};
+}
+
+document.getElementById('btn-armar').addEventListener('click', ()=>{
+  const zone = document.getElementById('ticket-zone');
+  if(!clima){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">Primero buscá el clima de hoy.</p>';
+    return;
+  }
+  const abrigoReq = nivelAbrigoRequerido(clima.temp);
+  const formalidadReq = formalidadDelDia();
+  const lluviaProbable = clima.lluvia >= 40;
+
+  const elegidos = {};
+  const avisos = [];
+  ['top','bottom','shoes'].forEach(cat=>{
+    const r = elegirPrenda(cat, abrigoReq, formalidadReq, lluviaProbable);
+    if(r){ elegidos[cat]=r.item; if(r.relajado) avisos.push(catLabels[cat]); }
+  });
+  if(abrigoReq>=3 || lluviaProbable){
+    const r = elegirPrenda('outerwear', abrigoReq, formalidadReq, lluviaProbable);
+    if(r){ elegidos.outerwear=r.item; if(r.relajado) avisos.push(catLabels.outerwear); }
+  }
+
+  const nombres = Object.keys(elegidos);
+  if(nombres.length===0){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">Todavía no hay prendas suficientes en tu guardarropa para armar un outfit.</p>';
+    return;
+  }
+
+  let razon = `Hoy hace ${clima.temp}°C (${wmoDesc(clima.code)})`;
+  razon += lluviaProbable ? `, con ${clima.lluvia}% de probabilidad de lluvia, así que priorizamos algo impermeable. ` : '. ';
+  razon += eventos.length>0
+    ? `Tu agenda pide un registro ${formalidadReq==='formal' ? 'formal' : formalidadReq==='semi' ? 'semi-formal' : formalidadReq==='deportiva' ? 'deportivo' : 'casual'}, por eso elegimos estas prendas. `
+    : 'No cargaste planes para hoy, así que armamos algo casual y cómodo. ';
+  if(avisos.length>0){
+    razon += `Nota: para ${avisos.join(', ')} no había una opción con la formalidad ideal, así que usamos la mejor disponible.`;
+  }
+
+  let html = `<div class="ticket">
+    <div class="titulo">Outfit de hoy</div>`;
+  Object.entries(elegidos).forEach(([cat,item])=>{
+    html += `<div class="linea"><span class="cat">${catLabels[cat]}</span><span>${item.nombre}</span></div>`;
+  });
+  html += `<div class="razon">${razon}</div></div>`;
+  zone.innerHTML = html;
+});
+
+renderWardrobe();
+renderEventos();
+</script>
+
+
+</body></html>

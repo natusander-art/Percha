@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percha — qué ponerme hoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f6ee;
+    --surface:#ffffff;
+    --surface-2:#f2efe2;
+    --green-deep:#1e3a2f;
+    --green:#3f6b52;
+    --green-soft:#c9d9c8;
+    --green-pale:#e8efe5;
+    --gold:#b08d57;
+    --gold-soft:#d9c093;
+    --text-hi:#20261e;
+    --text-lo:#75786c;
+    --line:#e2ddc9;
+    --danger:#a8503f;
+    --font-d:'Cormorant Garamond',serif;
+    --font-b:'Jost',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text-hi);
+    font-family:var(--font-b);
+    font-weight:300;
+    line-height:1.6;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:52px 26px 90px;}
+  header{margin-bottom:40px;text-align:center;}
+  .eyebrow{
+    font-family:var(--font-d);
+    font-style:italic;
+    font-size:15px;
+    letter-spacing:.06em;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:var(--font-d);
+    font-weight:500;
+    font-size:48px;
+    margin:0 0 10px;
+    color:var(--green-deep);
+    letter-spacing:.01em;
+  }
+  .rule{
+    width:64px;height:1px;background:var(--gold);margin:0 auto 16px;
+  }
+  .tagline{color:var(--text-lo);font-size:16px;max-width:460px;margin:0 auto;font-weight:300;}
+  section{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:30px 34px;
+    margin-bottom:22px;
+  }
+  h2{
+    font-family:var(--font-d);
+    font-weight:500;
+    font-size:24px;
+    margin:0 0 4px;
+    color:var(--green-deep);
+  }
+  .section-sub{color:var(--text-lo);font-size:13px;margin:0 0 20px;font-style:italic;font-family:var(--font-d);}
+  label{display:block;font-size:11px;color:var(--green);margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase;font-weight:400;}
+  input[type=text],input[type=number],select{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-bottom:1px solid var(--green-soft);
+    color:var(--text-hi);
+    border-radius:0;
+    padding:10px 4px;
+    font-family:var(--font-b);
+    font-size:14px;
+    font-weight:300;
+  }
+  input::placeholder{color:#b8b4a4;}
+  input:focus,select:focus{outline:none;border-bottom:1px solid var(--gold);}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;}
+  .row > div{flex:1;min-width:130px;}
+  button{
+    font-family:var(--font-b);
+    font-weight:400;
+    font-size:13px;
+    letter-spacing:.04em;
+    border-radius:2px;
+    border:1px solid var(--green-deep);
+    background:transparent;
+    color:var(--green-deep);
+    padding:11px 20px;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+  button:hover{background:var(--green-pale);}
+  button.primary{background:var(--green-deep);color:var(--bg);border-color:var(--green-deep);}
+  button.primary:hover{background:var(--green);}
+  button.ghost{border-color:var(--line);color:var(--text-lo);}
+  button.ghost:hover{background:var(--surface-2);color:var(--text-hi);}
+  .weather-now{display:flex;align-items:center;gap:26px;margin-top:20px;flex-wrap:wrap;}
+  .temp-big{font-family:var(--font-d);font-size:56px;font-weight:500;color:var(--green);}
+  .weather-meta{font-size:13px;color:var(--text-lo);line-height:1.9;}
+  .weather-meta b{color:var(--text-hi);font-weight:400;}
+  .rail{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;}
+  .prenda{
+    flex:0 0 auto;
+    width:156px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+    position:relative;
+  }
+  .prenda .swatch{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);margin-bottom:10px;}
+  .prenda .nombre{font-weight:400;font-size:14px;margin-bottom:2px;}
+  .prenda .cat{font-family:var(--font-d);font-style:italic;font-size:12px;color:var(--gold);}
+  .prenda .meta{font-size:11px;color:var(--text-lo);margin-top:8px;}
+  .prenda .del{position:absolute;top:6px;right:8px;background:none;border:none;color:var(--text-lo);font-size:15px;padding:2px 6px;cursor:pointer;text-transform:none;}
+  .prenda .del:hover{color:var(--danger);background:none;}
+  .cat-title{font-family:var(--font-d);font-style:italic;font-size:15px;color:var(--green);margin:16px 0 6px;}
+  .event-list{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:8px;}
+  .event-list li{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:2px;
+    padding:10px 14px;font-size:14px;
+  }
+  .event-list .tag{
+    font-family:var(--font-d);font-style:italic;font-size:12px;
+    color:var(--green);border:1px solid var(--green-soft);border-radius:2px;padding:2px 8px;margin-left:8px;
+  }
+  .event-list button{border:none;color:var(--text-lo);padding:2px 6px;font-size:14px;}
+  .event-list button:hover{color:var(--danger);background:none;}
+  .empty{color:var(--text-lo);font-size:13px;font-style:italic;font-family:var(--font-d);}
+
+  .ticket-zone{text-align:center;padding:8px 0 4px;}
+  .ticket{
+    position:relative;
+    max-width:480px;
+    margin:24px auto 0;
+    background:var(--green-pale);
+    color:var(--green-deep);
+    border:1px solid var(--gold-soft);
+    border-radius:2px;
+    padding:30px 32px;
+    text-align:left;
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:var(--gold);
+  }
+  .ticket .titulo{font-family:var(--font-d);font-weight:600;font-size:22px;margin:0 0 14px;color:var(--green-deep);}
+  .ticket .linea{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px dotted var(--green-soft);}
+  .ticket .linea:last-of-type{border-bottom:none;}
+  .ticket .linea .cat{font-family:var(--font-d);font-style:italic;font-size:13px;color:var(--gold);}
+  .ticket .razon{margin-top:16px;font-size:13px;color:#3d4a3f;line-height:1.7;font-style:italic;font-family:var(--font-d);}
+
+  .viaje-lista{margin-top:20px;}
+  .viaje-cat{margin-bottom:14px;}
+  .viaje-cat .cat-name{font-family:var(--font-d);font-style:italic;color:var(--green);font-size:15px;margin-bottom:4px;}
+  .viaje-cat .items{font-size:14px;color:var(--text-hi);}
+  .viaje-resumen{background:var(--green-pale);border:1px solid var(--gold-soft);border-radius:2px;padding:16px 20px;margin-top:18px;font-size:13px;color:#3d4a3f;font-style:italic;font-family:var(--font-d);}
+
+  footer{margin-top:40px;text-align:center;color:var(--text-lo);font-size:12px;font-family:var(--font-d);font-style:italic;}
+  @media (max-width:600px){h1{font-size:36px;} .temp-big{font-size:44px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Percha</div>
+    <h1>¿Qué me pongo hoy?</h1>
+    <div class="rule"></div>
+    <p class="tagline">Tu guardarropa, el clima y tu agenda, en una sola propuesta de estilo cada mañana.</p>
+  </header>
+
+  <section id="clima-section">
+    <h2>Clima de hoy</h2>
+    <p class="section-sub">Conectado a Open-Meteo — datos meteorológicos reales</p>
+    <div class="row">
+      <div>
+        <label for="ciudad-input">Ciudad</label>
+        <input type="text" id="ciudad-input" placeholder="Ej: Buenos Aires">
+      </div>
+      <button class="primary" id="btn-clima" type="button">Buscar clima</button>
+      <button class="ghost" id="btn-ubicacion" type="button">Usar mi ubicación</button>
+    </div>
+    <div id="weather-result"></div>
+  </section>
+
+  <section id="agenda-section">
+    <h2>Agenda de hoy</h2>
+    <p class="section-sub">Tus planes del día ajustan la formalidad del outfit</p>
+    <div class="row">
+      <div style="flex:2;">
+        <label for="evento-nombre">Plan / evento</label>
+        <input type="text" id="evento-nombre" placeholder="Ej: reunión con cliente">
+      </div>
+      <div>
+        <label for="evento-tipo">Tipo</label>
+        <select id="evento-tipo">
+          <option value="casual">Casual</option>
+          <option value="semi">Semi-formal</option>
+          <option value="formal">Formal</option>
+          <option value="deportiva">Deportivo</option>
+        </select>
+      </div>
+      <button class="primary" id="btn-add-evento" type="button">Agregar</button>
+    </div>
+    <ul class="event-list" id="event-list"></ul>
+  </section>
+
+  <section id="guardarropa-section">
+    <h2>Mi guardarropa</h2>
+    <p class="section-sub">Prendas de vestir: torso, piernas, abrigo y calzado</p>
+    <div class="row">
+      <div>
+        <label for="p-nombre">Prenda</label>
+        <input type="text" id="p-nombre" placeholder="Ej: blazer verde">
+      </div>
+      <div>
+        <label for="p-categoria">Categoría</label>
+        <select id="p-categoria">
+          <option value="top">Torso</option>
+          <option value="bottom">Piernas</option>
+          <option value="outerwear">Abrigo</option>
+          <option value="shoes">Calzado</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-abrigo">Nivel de abrigo (1-5)</label>
+        <input type="number" id="p-abrigo" min="1" max="5" value="3">
+      </div>
+      <div>
+        <label for="p-formalidad">Formalidad</label>
+        <select id="p-formalidad">
+          <option value="casual">Casual</option>
+          <option value="semi">Semi-formal</option>
+          <option value="formal">Formal</option>
+          <option value="deportiva">Deportiva</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-color">Color</label>
+        <input type="text" id="p-color" placeholder="Ej: verde">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;padding-bottom:11px;">
+        <input type="checkbox" id="p-impermeable" style="width:auto;">
+        <label for="p-impermeable" style="margin:0;text-transform:none;font-size:13px;">Impermeable</label>
+      </div>
+      <button class="primary" id="btn-add-prenda" type="button">Agregar prenda</button>
+    </div>
+    <div id="wardrobe-rails"></div>
+  </section>
+
+  <section id="accesorios-section">
+    <h2>Accesorios</h2>
+    <p class="section-sub">Carteras y cinturones que completan el look</p>
+    <div class="row">
+      <div>
+        <label for="a-nombre">Accesorio</label>
+        <input type="text" id="a-nombre" placeholder="Ej: cartera de cuero camel">
+      </div>
+      <div>
+        <label for="a-tipo">Tipo</label>
+        <select id="a-tipo">
+          <option value="bolso">Cartera</option>
+          <option value="cinturon">Cinturón</option>
+        </select>
+      </div>
+      <div>
+        <label for="a-formalidad">Formalidad</label>
+        <select id="a-formalidad">
+          <option value="casual">Casual</option>
+          <option value="semi">Semi-formal</option>
+          <option value="formal">Formal</option>
+          <option value="deportiva">Deportiva</option>
+        </select>
+      </div>
+      <div>
+        <label for="a-color">Color</label>
+        <input type="text" id="a-color" placeholder="Ej: camel">
+      </div>
+      <button class="primary" id="btn-add-accesorio" type="button">Agregar accesorio</button>
+    </div>
+    <div id="accesorios-rails"></div>
+  </section>
+
+  <section class="ticket-zone">
+    <h2>Armar el outfit de hoy</h2>
+    <p class="section-sub">Cruza clima, agenda y guardarropa</p>
+    <button class="primary" id="btn-armar" type="button" style="padding:13px 28px;font-size:14px;">Armar outfit de hoy</button>
+    <div id="ticket-zone"></div>
+  </section>
+
+  <section id="viaje-section">
+    <h2>Preparar un viaje</h2>
+    <p class="section-sub">Decinos destino, duración y tipo de viaje, y armamos la valija</p>
+    <div class="row">
+      <div>
+        <label for="v-destino">Destino</label>
+        <input type="text" id="v-destino" placeholder="Ej: Bariloche">
+      </div>
+      <div>
+        <label for="v-dias">Cantidad de días</label>
+        <input type="number" id="v-dias" min="1" max="30" value="4">
+      </div>
+      <div>
+        <label for="v-tipo">Tipo de viaje</label>
+        <select id="v-tipo">
+          <option value="negocios">Negocios</option>
+          <option value="vacaciones">Vacaciones</option>
+        </select>
+      </div>
+      <button class="primary" id="btn-viaje" type="button">Sugerir qué llevar</button>
+    </div>
+    <div id="viaje-resultado"></div>
+  </section>
+
+  <footer>Percha — Trabajo Final Integrador, Diplomatura en IA Aplicada · FCE-UBA 2026</footer>
+</div>
+
+<script>
+let wardrobe = [
+  {id:1, nombre:"blusa de seda marfil", categoria:"top", abrigo:1, formalidad:"formal", impermeable:false, color:"marfil"},
+  {id:2, nombre:"remera blanca básica", categoria:"top", abrigo:1, formalidad:"casual", impermeable:false, color:"blanco"},
+  {id:3, nombre:"sweater verde botella", categoria:"top", abrigo:4, formalidad:"semi", impermeable:false, color:"verde"},
+  {id:4, nombre:"jean recto azul", categoria:"bottom", abrigo:2, formalidad:"casual", impermeable:false, color:"azul"},
+  {id:5, nombre:"pantalón sastre negro", categoria:"bottom", abrigo:2, formalidad:"formal", impermeable:false, color:"negro"},
+  {id:6, nombre:"trench beige", categoria:"outerwear", abrigo:3, formalidad:"semi", impermeable:true, color:"beige"},
+  {id:7, nombre:"tapado de paño verde", categoria:"outerwear", abrigo:5, formalidad:"formal", impermeable:false, color:"verde"},
+  {id:8, nombre:"campera deportiva", categoria:"outerwear", abrigo:3, formalidad:"deportiva", impermeable:true, color:"gris"},
+  {id:9, nombre:"chatas nude", categoria:"shoes", abrigo:1, formalidad:"casual", impermeable:false, color:"beige"},
+  {id:10, nombre:"stilettos negros", categoria:"shoes", abrigo:1, formalidad:"formal", impermeable:false, color:"negro"},
+  {id:11, nombre:"zapatillas blancas", categoria:"shoes", abrigo:2, formalidad:"deportiva", impermeable:false, color:"blanco"}
+];
+let accesorios = [
+  {id:101, nombre:"cartera de cuero camel", categoria:"bolso", formalidad:"semi", color:"camel"},
+  {id:102, nombre:"clutch dorado", categoria:"bolso", formalidad:"formal", color:"dorado"},
+  {id:103, nombre:"mochila de lona", categoria:"bolso", formalidad:"casual", color:"verde"},
+  {id:104, nombre:"cinturón de cuero negro", categoria:"cinturon", formalidad:"formal", color:"negro"},
+  {id:105, nombre:"cinturón tejido", categoria:"cinturon", formalidad:"casual", color:"beige"}
+];
+let nextId = 12;
+let nextAccId = 106;
+let eventos = [];
+let clima = null;
+
+const catLabels = {top:"Torso", bottom:"Piernas", outerwear:"Abrigo", shoes:"Calzado"};
+const accLabels = {bolso:"Carteras", cinturon:"Cinturones"};
+
+function cssColor(nombreColor){
+  const map = {blanco:'#f7f5ee',negro:'#2c2c2a',azul:'#3a5a8c',gris:'#8a8a86',celeste:'#a9c6e0',camel:'#b5895a',verde:'#3f6b52',rojo:'#a3453b',beige:'#d8c9a8',marron:'#6b4a34',marfil:'#f2ecdd',dorado:'#b08d57',nude:'#d9c3ab'};
+  return map[nombreColor.toLowerCase()] || '#8a8a86';
+}
+
+function renderWardrobe(){
+  const zone = document.getElementById('wardrobe-rails');
+  zone.innerHTML = '';
+  Object.keys(catLabels).forEach(cat=>{
+    const items = wardrobe.filter(p=>p.categoria===cat);
+    if(items.length===0) return;
+    const title = document.createElement('div');
+    title.className='cat-title';
+    title.textContent = catLabels[cat];
+    zone.appendChild(title);
+    const rail = document.createElement('div');
+    rail.className='rail';
+    items.forEach(p=>{
+      const card = document.createElement('div');
+      card.className='prenda';
+      card.innerHTML = `
+        <button class="del" data-id="${p.id}" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:${cssColor(p.color)}"></div>
+        <div class="nombre">${p.nombre}</div>
+        <div class="cat">${p.formalidad}</div>
+        <div class="meta">abrigo ${p.abrigo}/5 ${p.impermeable ? '· impermeable' : ''}</div>
+      `;
+      rail.appendChild(card);
+    });
+    zone.appendChild(rail);
+  });
+  zone.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      wardrobe = wardrobe.filter(p=>p.id !== Number(btn.dataset.id));
+      renderWardrobe();
+    });
+  });
+}
+
+function renderAccesorios(){
+  const zone = document.getElementById('accesorios-rails');
+  zone.innerHTML = '';
+  Object.keys(accLabels).forEach(cat=>{
+    const items = accesorios.filter(p=>p.categoria===cat);
+    if(items.length===0) return;
+    const title = document.createElement('div');
+    title.className='cat-title';
+    title.textContent = accLabels[cat];
+    zone.appendChild(title);
+    const rail = document.createElement('div');
+    rail.className='rail';
+    items.forEach(p=>{
+      const card = document.createElement('div');
+      card.className='prenda';
+      card.innerHTML = `
+        <button class="del" data-id="${p.id}" aria-label="Eliminar">×</button>
+        <div class="swatch" style="background:${cssColor(p.color)}"></div>
+        <div class="nombre">${p.nombre}</div>
+        <div class="cat">${p.formalidad}</div>
+      `;
+      rail.appendChild(card);
+    });
+    zone.appendChild(rail);
+  });
+  zone.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      accesorios = accesorios.filter(p=>p.id !== Number(btn.dataset.id));
+      renderAccesorios();
+    });
+  });
+}
+
+document.getElementById('btn-add-prenda').addEventListener('click', ()=>{
+  const nombre = document.getElementById('p-nombre').value.trim();
+  if(!nombre){ document.getElementById('p-nombre').focus(); return; }
+  wardrobe.push({
+    id: nextId++,
+    nombre,
+    categoria: document.getElementById('p-categoria').value,
+    abrigo: Number(document.getElementById('p-abrigo').value) || 3,
+    formalidad: document.getElementById('p-formalidad').value,
+    impermeable: document.getElementById('p-impermeable').checked,
+    color: document.getElementById('p-color').value.trim() || 'gris'
+  });
+  document.getElementById('p-nombre').value='';
+  document.getElementById('p-color').value='';
+  document.getElementById('p-impermeable').checked=false;
+  renderWardrobe();
+});
+
+document.getElementById('btn-add-accesorio').addEventListener('click', ()=>{
+  const nombre = document.getElementById('a-nombre').value.trim();
+  if(!nombre){ document.getElementById('a-nombre').focus(); return; }
+  accesorios.push({
+    id: nextAccId++,
+    nombre,
+    categoria: document.getElementById('a-tipo').value,
+    formalidad: document.getElementById('a-formalidad').value,
+    color: document.getElementById('a-color').value.trim() || 'beige'
+  });
+  document.getElementById('a-nombre').value='';
+  document.getElementById('a-color').value='';
+  renderAccesorios();
+});
+
+function renderEventos(){
+  const list = document.getElementById('event-list');
+  list.innerHTML = '';
+  if(eventos.length===0){
+    list.innerHTML = '<li class="empty" style="background:none;border:none;">Sin planes cargados — se asumirá un día casual.</li>';
+    return;
+  }
+  eventos.forEach((ev, idx)=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${ev.nombre} <span class="tag">${ev.tipo}</span></span> <button data-idx="${idx}">×</button>`;
+    list.appendChild(li);
+  });
+  list.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      eventos.splice(Number(btn.dataset.idx),1);
+      renderEventos();
+    });
+  });
+}
+
+document.getElementById('btn-add-evento').addEventListener('click', ()=>{
+  const nombre = document.getElementById('evento-nombre').value.trim();
+  if(!nombre){ document.getElementById('evento-nombre').focus(); return; }
+  eventos.push({nombre, tipo: document.getElementById('evento-tipo').value});
+  document.getElementById('evento-nombre').value='';
+  renderEventos();
+});
+
+function wmoDesc(code){
+  if(code===0) return 'despejado';
+  if([1,2,3].includes(code)) return 'parcialmente nublado';
+  if([45,48].includes(code)) return 'niebla';
+  if([51,53,55,56,57].includes(code)) return 'llovizna';
+  if([61,63,65,66,67].includes(code)) return 'lluvia';
+  if([71,73,75,77].includes(code)) return 'nieve';
+  if([80,81,82].includes(code)) return 'chaparrones';
+  if([85,86].includes(code)) return 'nevadas';
+  if([95,96,99].includes(code)) return 'tormenta';
+  return 'variable';
+}
+
+async function buscarClima(lat, lon, etiqueta){
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Consultando clima…</p>';
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const res = await fetch(url);
+    const data = await res.json();
+    clima = {
+      lugar: etiqueta,
+      temp: Math.round(data.current.temperature_2m),
+      code: data.current.weather_code,
+      viento: Math.round(data.current.wind_speed_10m),
+      lluvia: data.daily.precipitation_probability_max[0],
+      max: Math.round(data.daily.temperature_2m_max[0]),
+      min: Math.round(data.daily.temperature_2m_min[0])
+    };
+    zone.innerHTML = `
+      <div class="weather-now">
+        <div class="temp-big">${clima.temp}°</div>
+        <div class="weather-meta">
+          <div><b>${clima.lugar}</b> · ${wmoDesc(clima.code)}</div>
+          <div>máx ${clima.max}° / mín ${clima.min}°</div>
+          <div>prob. de lluvia: ${clima.lluvia}% · viento ${clima.viento} km/h</div>
+        </div>
+      </div>`;
+  }catch(err){
+    zone.innerHTML = '<p class="section-sub">No se pudo obtener el clima. Revisá tu conexión e intentá de nuevo.</p>';
+  }
+}
+
+document.getElementById('btn-clima').addEventListener('click', async ()=>{
+  const ciudad = document.getElementById('ciudad-input').value.trim();
+  if(!ciudad) return;
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Buscando ciudad…</p>';
+  try{
+    const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ciudad)}&count=1&language=es&format=json`);
+    const geo = await geoRes.json();
+    if(!geo.results || geo.results.length===0){
+      zone.innerHTML = '<p class="section-sub">No se encontró esa ciudad. Probá con otro nombre.</p>';
+      return;
+    }
+    const r = geo.results[0];
+    buscarClima(r.latitude, r.longitude, `${r.name}, ${r.country}`);
+  }catch(err){
+    zone.innerHTML = '<p class="section-sub">Error al buscar la ciudad.</p>';
+  }
+});
+
+document.getElementById('btn-ubicacion').addEventListener('click', ()=>{
+  if(!navigator.geolocation){ return; }
+  const zone = document.getElementById('weather-result');
+  zone.innerHTML = '<p class="section-sub">Obteniendo tu ubicación…</p>';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    buscarClima(pos.coords.latitude, pos.coords.longitude, 'tu ubicación');
+  }, ()=>{
+    zone.innerHTML = '<p class="section-sub">No se pudo acceder a tu ubicación. Buscá tu ciudad manualmente.</p>';
+  });
+});
+
+function nivelAbrigoRequerido(temp){
+  if(temp < 8) return 5;
+  if(temp < 13) return 4;
+  if(temp < 18) return 3;
+  if(temp < 23) return 2;
+  return 1;
+}
+
+function formalidadDelDia(){
+  if(eventos.some(e=>e.tipo==='formal')) return 'formal';
+  if(eventos.some(e=>e.tipo==='semi')) return 'semi';
+  if(eventos.length>0 && eventos.every(e=>e.tipo==='deportiva')) return 'deportiva';
+  return 'casual';
+}
+
+function compatibleFormalidad(itemForm, requerida){
+  if(requerida==='formal') return itemForm==='formal' || itemForm==='semi';
+  if(requerida==='semi') return itemForm==='semi' || itemForm==='formal' || itemForm==='casual';
+  if(requerida==='deportiva') return itemForm==='deportiva';
+  return itemForm==='casual' || itemForm==='semi';
+}
+
+function elegirPrenda(lista, categoria, abrigoReq, formalidadReq, lluvia){
+  let candidatos = lista.filter(p=>p.categoria===categoria && compatibleFormalidad(p.formalidad, formalidadReq));
+  let relajado = false;
+  if(candidatos.length===0){
+    candidatos = lista.filter(p=>p.categoria===categoria);
+    relajado = true;
+  }
+  if(candidatos.length===0) return null;
+  candidatos.sort((a,b)=>{
+    if(lluvia && !!a.impermeable !== !!b.impermeable) return a.impermeable ? -1 : 1;
+    return Math.abs((a.abrigo||0)-abrigoReq) - Math.abs((b.abrigo||0)-abrigoReq);
+  });
+  return {item: candidatos[0], relajado};
+}
+
+document.getElementById('btn-armar').addEventListener('click', ()=>{
+  const zone = document.getElementById('ticket-zone');
+  if(!clima){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">Primero buscá el clima de hoy.</p>';
+    return;
+  }
+  const abrigoReq = nivelAbrigoRequerido(clima.temp);
+  const formalidadReq = formalidadDelDia();
+  const lluviaProbable = clima.lluvia >= 40;
+
+  const elegidos = {};
+  const avisos = [];
+  ['top','bottom','shoes'].forEach(cat=>{
+    const r = elegirPrenda(wardrobe, cat, abrigoReq, formalidadReq, lluviaProbable);
+    if(r){ elegidos[cat]=r.item; if(r.relajado) avisos.push(catLabels[cat]); }
+  });
+  if(abrigoReq>=3 || lluviaProbable){
+    const r = elegirPrenda(wardrobe, 'outerwear', abrigoReq, formalidadReq, lluviaProbable);
+    if(r){ elegidos.outerwear=r.item; if(r.relajado) avisos.push(catLabels.outerwear); }
+  }
+  const rBolso = elegirPrenda(accesorios, 'bolso', 0, formalidadReq, false);
+  if(rBolso) elegidos.bolso = rBolso.item;
+  const rCinturon = elegirPrenda(accesorios, 'cinturon', 0, formalidadReq, false);
+  if(rCinturon) elegidos.cinturon = rCinturon.item;
+
+  const nombres = Object.keys(elegidos);
+  if(nombres.length===0){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">Todavía no hay prendas suficientes en tu guardarropa para armar un outfit.</p>';
+    return;
+  }
+
+  let razon = `Hoy hace ${clima.temp}° (${wmoDesc(clima.code)})`;
+  razon += lluviaProbable ? `, con ${clima.lluvia}% de probabilidad de lluvia, así que priorizamos algo impermeable. ` : '. ';
+  razon += eventos.length>0
+    ? `Tu agenda pide un registro ${formalidadReq==='formal' ? 'formal' : formalidadReq==='semi' ? 'semi-formal' : formalidadReq==='deportiva' ? 'deportivo' : 'casual'}, por eso elegimos estas prendas y accesorios. `
+    : 'No cargaste planes para hoy, así que armamos algo casual y cómodo. ';
+  if(avisos.length>0){
+    razon += `Nota: para ${avisos.join(', ')} no había una opción con la formalidad ideal, así que usamos la mejor disponible.`;
+  }
+
+  const allLabels = Object.assign({}, catLabels, accLabels);
+  let html = `<div class="ticket"><div class="titulo">Outfit de hoy</div>`;
+  Object.entries(elegidos).forEach(([cat,item])=>{
+    html += `<div class="linea"><span class="cat">${allLabels[cat]}</span><span>${item.nombre}</span></div>`;
+  });
+  html += `<div class="razon">${razon}</div></div>`;
+  zone.innerHTML = html;
+});
+
+async function geocodeCiudad(ciudad){
+  const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ciudad)}&count=1&language=es&format=json`);
+  const geo = await geoRes.json();
+  if(!geo.results || geo.results.length===0) return null;
+  return geo.results[0];
+}
+
+document.getElementById('btn-viaje').addEventListener('click', async ()=>{
+  const destino = document.getElementById('v-destino').value.trim();
+  const dias = Math.max(1, Number(document.getElementById('v-dias').value) || 1);
+  const tipo = document.getElementById('v-tipo').value;
+  const zone = document.getElementById('viaje-resultado');
+  if(!destino){ document.getElementById('v-destino').focus(); return; }
+  zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">Consultando el clima del destino…</p>';
+
+  const lugar = await geocodeCiudad(destino);
+  if(!lugar){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">No se encontró ese destino. Probá con otro nombre.</p>';
+    return;
+  }
+
+  const diasPedidos = Math.min(dias, 16);
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lugar.latitude}&longitude=${lugar.longitude}&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=${diasPedidos}`;
+  let data;
+  try{
+    const res = await fetch(url);
+    data = await res.json();
+  }catch(err){
+    zone.innerHTML = '<p class="section-sub" style="margin-top:16px;">No se pudo obtener el clima del destino.</p>';
+    return;
+  }
+
+  const maxTemps = data.daily.temperature_2m_max;
+  const minTemps = data.daily.temperature_2m_min;
+  const lluvias = data.daily.precipitation_probability_max;
+  const promedioMax = maxTemps.reduce((a,b)=>a+b,0)/maxTemps.length;
+  const promedioMin = minTemps.reduce((a,b)=>a+b,0)/minTemps.length;
+  const promedioTemp = (promedioMax+promedioMin)/2;
+  const lluviaMax = Math.max(...lluvias);
+  const abrigoReq = nivelAbrigoRequerido(promedioTemp);
+  const formalidadReq = tipo === 'negocios' ? 'formal' : 'casual';
+  const lluviaProbable = lluviaMax >= 40;
+
+  function tomarN(lista, categoria, n){
+    let candidatos = lista.filter(p=>p.categoria===categoria && compatibleFormalidad(p.formalidad, formalidadReq));
+    if(candidatos.length===0) candidatos = lista.filter(p=>p.categoria===categoria);
+    if(candidatos.length===0) return [];
+    candidatos.sort((a,b)=>Math.abs((a.abrigo||0)-abrigoReq) - Math.abs((b.abrigo||0)-abrigoReq));
+    const elegidos = [];
+    for(let i=0;i<n;i++){ elegidos.push(candidatos[i % candidatos.length].nombre); }
+    return [...new Set(elegidos)];
+  }
+
+  const tops = tomarN(wardrobe,'top', Math.min(dias, 5));
+  const bottoms = tomarN(wardrobe,'bottom', Math.max(2, Math.ceil(dias/2)));
+  const calzado = tomarN(wardrobe,'shoes', tipo==='vacaciones' ? 2 : 1);
+  const abrigo = (abrigoReq>=3 || lluviaProbable) ? tomarN(wardrobe,'outerwear',1) : [];
+  const bolsos = tomarN(accesorios,'bolso',1);
+  const cinturones = tomarN(accesorios,'cinturon',1);
+
+  let html = `<div class="viaje-lista">
+    <div class="viaje-resumen">
+      Clima estimado en ${lugar.name}, ${lugar.country} durante los próximos ${dias} día(s): entre ${Math.round(promedioMin)}° y ${Math.round(promedioMax)}°,
+      con hasta ${lluviaMax}% de probabilidad de lluvia en algún día del viaje.
+      ${diasPedidos < dias ? ` Solo pudimos pronosticar los primeros ${diasPedidos} días; para el resto asumimos condiciones similares.` : ''}
+    </div>`;
+
+  function seccion(nombre, items){
+    if(items.length===0) return '';
+    return `<div class="viaje-cat"><div class="cat-name">${nombre}</div><div class="items">${items.join(', ')}</div></div>`;
+  }
+  html += seccion('Ropa superior', tops);
+  html += seccion('Ropa inferior', bottoms);
+  html += seccion('Calzado', calzado);
+  html += seccion('Abrigo', abrigo);
+  html += seccion('Cartera', bolsos);
+  html += seccion('Cinturón', cinturones);
+  if(lluviaProbable) html += seccion('No olvidar', ['paraguas o piloto impermeable']);
+  html += `</div>`;
+  zone.innerHTML = html;
+});
+
+renderWardrobe();
+renderAccesorios();
+renderEventos();
+</script>
+</body>
+</html>
